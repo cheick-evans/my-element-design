@@ -1,0 +1,207 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body.med-editor-body {
+  height: 100%; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px; color: #2d3748; background: #f0f2f5;
+}
+
+#med-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 50px; background: #1a202c; color: #fff;
+  padding: 0 16px; position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.med-topbar-left, .med-topbar-right, .med-topbar-center { display: flex; align-items: center; gap: 8px; }
+.med-logo { font-weight: 700; font-size: 15px; color: #63b3ed; margin-right: 8px; }
+#med-page-switcher {
+  background: #2d3748; color: #fff; border: 1px solid #4a5568;
+  padding: 5px 8px; border-radius: 4px; font-size: 12px; max-width: 200px;
+}
+.med-btn-primary {
+  background: #3182ce; color: #fff; border: none; padding: 7px 16px;
+  border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600;
+  transition: background .2s;
+}
+.med-btn-primary:hover { background: #2b6cb0; }
+.med-btn-secondary {
+  background: #4a5568; color: #e2e8f0; border: none; padding: 7px 12px;
+  border-radius: 4px; cursor: pointer; font-size: 12px; text-decoration: none;
+  transition: background .2s; display: inline-block;
+}
+.med-btn-secondary:hover { background: #718096; color: #fff; }
+#med-topbar button { background: #2d3748; color: #e2e8f0; border: 1px solid #4a5568; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; transition: background .15s; }
+#med-topbar button:hover { background: #4a5568; }
+
+#med-main {
+  display: flex; height: calc(100vh - 50px); margin-top: 50px; overflow: hidden;
+}
+
+#med-panel-left {
+  width: 240px; background: #ffffff; border-right: 1px solid #e2e8f0;
+  display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
+}
+.med-panel-header {
+  padding: 12px; background: #f7fafc; border-bottom: 1px solid #e2e8f0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.med-panel-header span { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #718096; }
+#med-widget-search {
+  width: 100%; padding: 6px 10px; border: 1px solid #e2e8f0;
+  border-radius: 4px; font-size: 12px; background: #fff;
+}
+#med-widget-list { overflow-y: auto; padding: 8px; flex: 1; }
+.med-widget-category { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #a0aec0; padding: 8px 4px 4px; }
+.med-widget-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border-radius: 6px; cursor: grab; transition: background .15s, box-shadow .15s;
+  user-select: none; margin-bottom: 2px;
+}
+.med-widget-item:hover { background: #ebf8ff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.med-widget-item:active { cursor: grabbing; }
+.med-widget-icon { font-size: 18px; width: 24px; text-align: center; }
+.med-widget-label { font-size: 12px; font-weight: 500; }
+
+#med-canvas-wrap {
+  flex: 1; display: flex; flex-direction: column; overflow: hidden;
+  background: #e2e8f0;
+}
+#med-canvas-toolbar {
+  display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+  background: #fff; border-bottom: 1px solid #e2e8f0;
+}
+.med-device-btn {
+  background: none; border: 1px solid #e2e8f0; padding: 5px 10px;
+  border-radius: 4px; cursor: pointer; font-size: 16px; transition: all .15s;
+}
+.med-device-btn.active { background: #ebf8ff; border-color: #3182ce; }
+#med-add-section {
+  margin-left: auto; background: #48bb78; color: #fff; border: none;
+  padding: 7px 14px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600;
+}
+#med-add-section:hover { background: #38a169; }
+#med-canvas {
+  flex: 1; overflow-y: auto; padding: 20px;
+  display: flex; flex-direction: column; align-items: center;
+}
+#med-canvas-inner {
+  background: #fff; min-height: 600px; width: 100%;
+  box-shadow: 0 4px 20px rgba(0,0,0,.12); border-radius: 4px;
+  transition: width .3s;
+}
+#med-canvas.device-tablet  #med-canvas-inner { width: 768px; }
+#med-canvas.device-mobile  #med-canvas-inner { width: 375px; }
+
+#med-empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 80px 20px; color: #a0aec0; text-align: center;
+  width: 100%;
+}
+#med-empty-state .med-empty-icon { font-size: 64px; margin-bottom: 16px; }
+#med-empty-state p { font-size: 16px; margin-bottom: 20px; }
+
+.med-section-el {
+  position: relative; margin-bottom: 2px; border: 2px solid transparent;
+  transition: border-color .15s;
+}
+.med-section-el:hover { border-color: #bee3f8; }
+.med-section-el.selected { border-color: #3182ce; }
+.med-section-toolbar {
+  position: absolute; top: 0; right: 0; z-index: 10;
+  display: none; gap: 2px; background: rgba(26,32,44,.9); padding: 3px;
+  border-radius: 0 0 0 4px;
+}
+.med-section-el:hover .med-section-toolbar,
+.med-section-el.selected .med-section-toolbar { display: flex; }
+.med-section-toolbar button {
+  background: transparent; color: #fff; border: none; padding: 4px 8px;
+  font-size: 12px; cursor: pointer; border-radius: 3px; transition: background .15s;
+}
+.med-section-toolbar button:hover { background: #e53e3e; }
+.med-columns-wrap { display: flex; gap: 8px; padding: 8px; min-height: 60px; }
+
+.med-column-el {
+  flex: 1; min-height: 80px; border: 2px dashed #e2e8f0;
+  border-radius: 4px; padding: 6px; position: relative; transition: border-color .2s, background .2s;
+}
+.med-column-el.drag-over { border-color: #3182ce; background: #ebf8ff; }
+
+.med-widget-el {
+  position: relative; padding: 4px; border: 2px solid transparent;
+  border-radius: 4px; cursor: pointer; margin-bottom: 4px; transition: border-color .15s;
+}
+.med-widget-el:hover { border-color: #90cdf4; }
+.med-widget-el.selected { border-color: #3182ce; background: rgba(235,248,255,.5); }
+.med-widget-toolbar {
+  position: absolute; top: 0; right: 0; z-index: 10;
+  display: none; gap: 2px; background: rgba(26,32,44,.9); padding: 2px;
+  border-radius: 0 4px 0 4px;
+}
+.med-widget-el:hover .med-widget-toolbar,
+.med-widget-el.selected .med-widget-toolbar { display: flex; }
+.med-widget-toolbar button {
+  background: transparent; color: #fff; border: none; padding: 3px 6px;
+  font-size: 11px; cursor: pointer; border-radius: 2px; transition: background .15s;
+}
+.med-widget-toolbar button:hover { background: rgba(255,255,255,.2); }
+.med-widget-toolbar .med-del-btn:hover { background: #e53e3e; }
+.med-widget-label-badge {
+  position: absolute; top: 0; left: 0; background: #3182ce; color: #fff;
+  font-size: 9px; padding: 1px 5px; border-radius: 4px 0 4px 0; display: none; z-index: 5;
+}
+.med-widget-el:hover .med-widget-label-badge,
+.med-widget-el.selected .med-widget-label-badge { display: block; }
+.med-widget-preview { pointer-events: none; }
+
+.med-add-widget-ph {
+  text-align: center; padding: 10px; color: #a0aec0; font-size: 12px;
+  border-radius: 4px; cursor: default;
+}
+
+.med-sort-placeholder {
+  background: #ebf8ff; border: 2px dashed #3182ce; border-radius: 4px; margin-bottom: 4px;
+}
+
+#med-panel-right {
+  width: 280px; background: #fff; border-left: 1px solid #e2e8f0;
+  display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
+}
+#med-panel-right .med-panel-header { flex-direction: row; padding: 0; }
+.med-tab {
+  flex: 1; background: none; border: none; border-bottom: 3px solid transparent;
+  padding: 12px 8px; cursor: pointer; font-size: 12px; font-weight: 600;
+  color: #718096; transition: all .15s;
+}
+.med-tab.active { color: #3182ce; border-bottom-color: #3182ce; background: #fff; }
+#med-controls-wrap { flex: 1; overflow-y: auto; padding: 12px; }
+#med-no-selection { color: #a0aec0; text-align: center; padding: 40px 16px; font-size: 13px; }
+
+.med-control-group { margin-bottom: 14px; }
+.med-control-label { display: block; font-size: 11px; font-weight: 600; color: #718096; margin-bottom: 5px; text-transform: uppercase; letter-spacing: .05em; }
+.med-control-input, .med-control-select, .med-control-textarea {
+  width: 100%; padding: 7px 10px; border: 1px solid #e2e8f0;
+  border-radius: 4px; font-size: 12px; color: #2d3748; background: #fff;
+  transition: border-color .15s;
+}
+.med-control-input:focus, .med-control-select:focus, .med-control-textarea:focus {
+  outline: none; border-color: #3182ce; box-shadow: 0 0 0 2px rgba(49,130,206,.2);
+}
+.med-control-textarea { min-height: 80px; resize: vertical; }
+.med-control-color-wrap { display: flex; gap: 8px; align-items: center; }
+.med-control-color { width: 40px; height: 34px; border: 1px solid #e2e8f0; border-radius: 4px; padding: 2px; cursor: pointer; }
+.med-control-color-text { flex: 1; }
+.med-image-preview { width: 100%; border-radius: 4px; margin-top: 6px; border: 1px solid #e2e8f0; max-height: 150px; object-fit: cover; }
+.med-image-btn {
+  background: #f7fafc; border: 1px solid #e2e8f0; padding: 7px 12px;
+  border-radius: 4px; cursor: pointer; font-size: 12px; width: 100%;
+  transition: background .15s;
+}
+.med-image-btn:hover { background: #ebf8ff; }
+
+.med-toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: #2d3748; color: #fff; padding: 12px 20px;
+  border-radius: 6px; font-size: 13px; box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+.med-toast.success { background: #38a169; }
+.med-toast.error   { background: #e53e3e; }
